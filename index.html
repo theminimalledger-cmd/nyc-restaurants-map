@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>NYC Restaurants – Numbered Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    #map {
+      height: 100%;
+      width: 100%;
+    }
+    .num-marker {
+      background: #ff4d4f;
+      color: #ffffff;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 0 4px rgba(0,0,0,0.35);
+      border: 2px solid #ffffff;
+    }
+    .leaflet-container {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Center over Manhattan
+    var map = L.map('map').setView([40.78, -73.97], 12);
+
+    // Base map tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19
+    }).addTo(map);
+
+    // Locations in the exact order of your list
+    var locations = [
+      { num: 1,  name: "8 Bit Bites - 197 Bistro",                lat: 40.6736, lng: -73.9757 },
+      { num: 2,  name: "8 Bit Bites - 77 2nd Avenue",             lat: 40.7266, lng: -73.9897 },
+      { num: 3,  name: "Andy's Restaurant",                       lat: 40.7987, lng: -73.9379 },
+      { num: 4,  name: "Burger King (200 East 125th Street)",     lat: 40.8040, lng: -73.9363 },
+      { num: 5,  name: "Caridad Restaurant",                      lat: 40.8249, lng: -73.9506 },
+      { num: 6,  name: "Dallas BBQ (241 West 42nd Street)",       lat: 40.7564, lng: -73.9890 },
+      { num: 7,  name: "Dallas BBQ (3956 Broadway)",              lat: 40.8342, lng: -73.9451 },
+      { num: 8,  name: "Dallas BBQ (261 8th Avenue)",             lat: 40.7446, lng: -73.9964 },
+      { num: 9,  name: "Flaco's Pizza",                           lat: 40.8343, lng: -73.9455 },
+      { num: 10, name: "IL Sole",                                lat: 40.8658, lng: -73.9228 },
+      { num: 11, name: "Jojo Duck",                              lat: 40.7172, lng: -74.0000 },
+      { num: 12, name: "Justino's Pizzeria (881 10th Avenue)",    lat: 40.7698, lng: -73.9882 },
+      { num: 13, name: "Justino's Pizzeria (77 Pearl Street)",    lat: 40.7044, lng: -74.0091 },
+      { num: 14, name: "Lady Chow Kitchen",                       lat: 40.7177, lng: -73.9967 },
+      { num: 15, name: "LAVA Shawarma",                           lat: 40.7197, lng: -73.9879 },
+      { num: 16, name: "McDonald's (946 8th Avenue)",             lat: 40.7638, lng: -73.9850 },
+      { num: 17, name: "McDonald's (429 7th Avenue)",             lat: 40.7507, lng: -73.9929 },
+      { num: 18, name: "McDonald's (1651 Broadway)",              lat: 40.7624, lng: -73.9837 },
+      { num: 19, name: "McDonald's (480 3rd Avenue)",             lat: 40.7433, lng: -73.9796 },
+      { num: 20, name: "McDonald's (556 7th Avenue)",             lat: 40.7551, lng: -73.9868 },
+      { num: 21, name: "McDonald's (262 Canal Street)",           lat: 40.7181, lng: -74.0009 },
+      { num: 22, name: "McDonald's (160 Broadway)",               lat: 40.7083, lng: -74.0100 },
+      { num: 23, name: "McDonald's (26 East 23rd Street)",        lat: 40.7402, lng: -73.9864 },
+      { num: 24, name: "McDonald's (661 8th Avenue)",             lat: 40.7596, lng: -73.9891 },
+      { num: 25, name: "McDonald's (966 3rd Avenue)",             lat: 40.7585, lng: -73.9642 },
+      { num: 26, name: "McDonald's (102 1st Avenue)",             lat: 40.7269, lng: -73.9835 },
+      { num: 27, name: "McDonald's (336 East 23rd Street)",       lat: 40.7368, lng: -73.9817 },
+      { num: 28, name: "Mofongo del Valle",                       lat: 40.8237, lng: -73.9492 },
+      { num: 29, name: "Mott Street Eatery",                      lat: 40.7175, lng: -73.9984 },
+      { num: 30, name: "Nomas Restaurant",                        lat: 40.8671, lng: -73.9214 },
+      { num: 31, name: "Popeye's (101 Delancey Street)",          lat: 40.7183, lng: -73.9903 },
+      { num: 32, name: "Popeye's (1572 3rd Avenue)",              lat: 40.7817, lng: -73.9513 },
+      { num: 33, name: "Ray's Pizza Bar",                         lat: 40.8363, lng: -73.9388 },
+      { num: 34, name: "Sapoara Restaurant",                      lat: 40.7950, lng: -73.9362 },
+      { num: 35, name: "The Chubby Crab",                         lat: 40.7179, lng: -73.9922 },
+      { num: 36, name: "Tu Sabor Latino Restaurant",              lat: 40.8368, lng: -73.9437 }
+    ];
+
+    locations.forEach(function (loc) {
+      var icon = L.divIcon({
+        html: '<div class="num-marker">' + loc.num + '</div>',
+        className: '',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      var marker = L.marker([loc.lat, loc.lng], { icon: icon });
+      marker.bindPopup("<b>" + loc.num + ". " + loc.name + "</b>");
+      marker.addTo(map);
+    });
+  </script>
+</body>
+</html>
